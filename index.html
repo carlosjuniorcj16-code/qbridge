@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QBridge — Quantum AI</title>
+  <meta name="description" content="Interface web para experimentar computação quântica em linguagem natural.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span> QBRIDGE</div>
+    <p class="muted">Quantum AI interface</p>
+    <div class="status"><i></i><span id="backendStatus">Local Quantum Engine</span></div>
+    <nav>
+      <button data-example="Execute um circuito Bell com 1000 shots.">Bell State</button>
+      <button data-example="Execute Grover para 4 qubits com 1000 shots.">Grover</button>
+      <button data-example="Execute uma superposição com 1000 shots.">Superposição</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <label class="switch-row"><input id="oqtopusToggle" type="checkbox"><span>OQTOPUS remoto</span></label>
+      <small>Opcional: exige uma User API acessível por HTTPS e CORS.</small>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <div class="eyebrow">OPEN QUANTUM WORKBENCH</div>
+        <h1>Fale com o <em>quantum.</em></h1>
+        <p>Descreva um experimento. O QBridge interpreta a intenção, constrói o circuito e executa uma simulação diretamente no navegador.</p>
+      </div>
+      <div class="pill">100% client-side</div>
+    </header>
+
+    <section class="workspace">
+      <div id="messages" class="messages">
+        <article class="message bot">
+          <strong>QBridge AI</strong>
+          <p>Pronto. Experimente: <span class="example">“Execute um circuito Bell com 1000 shots.”</span></p>
+        </article>
+      </div>
+
+      <form id="chat">
+        <textarea id="prompt" rows="2" placeholder="Ex.: execute Grover para 4 qubits com 2000 shots..." required></textarea>
+        <button type="submit" id="run">Executar <span>↗</span></button>
+      </form>
+    </section>
+
+    <section class="result-grid">
+      <div class="card">
+        <div class="card-title">Circuito</div>
+        <pre id="circuit">—</pre>
+      </div>
+      <div class="card">
+        <div class="card-title">Resultado</div>
+        <div id="bars" class="bars"><span class="muted">Nenhum job executado.</span></div>
+      </div>
+      <div class="card meta">
+        <div><span>Backend</span><b id="backend">Local simulator</b></div>
+        <div><span>Algoritmo</span><b id="algorithm">—</b></div>
+        <div><span>Shots</span><b id="shots">—</b></div>
+        <div><span>Job</span><b id="job">—</b></div>
+      </div>
+    </section>
+
+    <footer>
+      QBridge é um protótipo open-source. O modo local não usa hardware quântico real.
+      <a href="https://github.com/oqtopus-team/oqtopus-cloud" target="_blank" rel="noreferrer">OQTOPUS Cloud ↗</a>
+    </footer>
+  </main>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>
